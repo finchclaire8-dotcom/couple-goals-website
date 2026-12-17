@@ -10,7 +10,7 @@ export function Navigation() {
           <a href="#features">Features</a>
           <a href="#faq">FAQs</a>
         </nav>
-        <a className="button" href="#planner">Plan a List Night</a>
+        <button className="button" type="button" disabled title="Coming soon to Google Play">Get the app</button>
       </div>
     </header>
   )

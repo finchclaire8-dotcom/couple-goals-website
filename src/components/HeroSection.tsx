@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, Pause, Play } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 
 const couples = [
   ['mf', 'A woman and a man'],
@@ -9,37 +9,32 @@ const couples = [
 
 function ListNight() {
   const [current, setCurrent] = useState(0)
-  const [playing, setPlaying] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    const pause = () => { if (motion.matches) setPlaying(false) }
-    motion.addEventListener('change', pause)
-    return () => motion.removeEventListener('change', pause)
+    const update = () => setReducedMotion(motion.matches)
+    motion.addEventListener('change', update)
+    return () => motion.removeEventListener('change', update)
   }, [])
 
+  const paused = hovered || focused || reducedMotion
   useEffect(() => {
-    if (!playing) return
+    if (paused) return
     const timer = window.setInterval(() => setCurrent(i => (i + 1) % couples.length), 7000)
     return () => window.clearInterval(timer)
-  }, [playing])
+  }, [paused])
 
-  const Toggle = playing ? Pause : Play
   return (
     <div className="list-night">
-      <div className="illustration">
+      <div className="illustration" tabIndex={reducedMotion ? undefined : 0}
+        onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+        onFocus={event => setFocused(event.currentTarget.matches(':focus-visible'))} onBlur={() => setFocused(false)}>
         {couples.map(([id, description], index) =>
           <img key={id} src={`/couple-${id}.svg`} aria-hidden={current !== index}
             alt={`${description} sharing their goal lists over dinner`} />
-        )}
-      </div>
-      <div className="rotation">
-        <button onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause illustrations' : 'Play illustrations'}>
-          <Toggle size={13} fill="currentColor" aria-hidden="true" />
-        </button>
-        {couples.map(([id, description], index) =>
-          <button key={id} aria-label={`Show illustration – ${description}`} aria-pressed={current === index}
-            onClick={() => { setPlaying(false); setCurrent(index) }} />
         )}
       </div>
     </div>

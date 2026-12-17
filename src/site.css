@@ -20,8 +20,10 @@ a:hover,summary:hover { text-decoration:underline; text-underline-offset:.3em }
 nav { gap:clamp(1rem,3vw,3rem) }
 header { border-bottom:1px solid #f2ebef }
 button { font:inherit }
-.button { display:inline-flex; align-items:center; justify-content:center; gap:.8rem; background:#bf0956; color:white; border:0; padding:.85rem 1.6rem; font-size:1rem; font-weight:750; border-radius:2rem; line-height:1.5 }
-.button:hover { background:#95033d; text-decoration:none }
+.button { display:inline-flex; align-items:center; justify-content:center; gap:.8rem; background:linear-gradient(to right, #f6339a, #ff8904); color:white; border:0; padding:.85rem 1.6rem; font-size:1rem; font-weight:750; border-radius:2rem; line-height:1.5 }
+.button:disabled { cursor:default }
+.button:hover { text-decoration:none }
+button.button:enabled:hover { box-shadow:inset 0 0 0 100px rgb(0 0 0 / 10%) }
 .hero,.split { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:6% }
 .pop { position:relative; isolation:isolate; background:#bd0958; color:white }
 .pop::before,.pop::after { content:""; position:absolute; inset:0; z-index:-1 }
@@ -37,11 +39,6 @@ button { font:inherit }
 .illustration { position:relative; aspect-ratio:660/410 }
 .illustration img { position:absolute; width:96%; height:78%; left:2%; top:14%; object-fit:contain; filter:drop-shadow(1px 2px 0 #820336); transition:opacity 900ms ease }
 .illustration img[aria-hidden=true] { opacity:0 }
-.rotation { display:flex; width:fit-content; margin:1rem auto 0; padding:0 4px; background:#ffffff36; color:#520329; border-radius:2rem }
-.rotation button { display:grid; place-items:center; width:28px; height:32px; padding:0; background:none; border:0; border-radius:50%; color:inherit }
-.rotation [aria-pressed]::before { content:""; width:8px; height:8px; border-radius:50%; border:1px solid }
-.rotation [aria-pressed=true]::before { background:currentColor }
-.rotation button:hover { background:#ffe1ef }
 @media(prefers-reduced-motion:reduce) { .illustration img { transition:none } }
 .blush { background:#fff3f8; text-align:center }
 ol { margin:2.8rem 0 0; padding:0; list-style:none; display:grid; gap:1.4rem; grid-template-columns:repeat(4,1fr) }
